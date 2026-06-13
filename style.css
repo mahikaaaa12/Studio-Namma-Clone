@@ -1,0 +1,917 @@
+﻿/* =====================================================
+   STUDIO NAMMA CLONE — POLISHED CSS
+   ===================================================== */
+
+/* ---------- RESET & BASE ---------- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #E4E4E4;
+    --black: #000;
+    --white: #fff;
+    --blue: #0000FF;
+    --gray-dim: #cfcfcf;
+    --font-impact: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    --font-ui: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --nav-height: 70px;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    font-family: var(--font-ui);
+    background-color: var(--bg);
+    cursor: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- CUSTOM CURSOR ---------- */
+.cursor {
+    width: 12px;
+    height: 12px;
+    background-color: var(--blue);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    /* No CSS transition — JS lerp handles movement */
+    transition: width 0.35s var(--ease-out-expo),
+                height 0.35s var(--ease-out-expo),
+                border-radius 0.35s var(--ease-out-expo),
+                background-color 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    mix-blend-mode: normal;
+}
+
+.cursor span {
+    display: none;
+    color: var(--white);
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    font-family: var(--font-impact);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cursor.portfolio-hover {
+    width: 120px;
+    height: 40px;
+    border-radius: 8px;
+}
+
+.cursor.portfolio-hover span {
+    display: block;
+}
+
+.cursor.service-hover {
+    width: 110px;
+    height: 38px;
+    border-radius: 8px;
+}
+
+/* ---------- HOVER BOX (hero overlay card) ---------- */
+.hover-box {
+    width: 220px;
+    height: 310px;
+    background-color: var(--black);
+    position: fixed;
+    border-radius: 14px;
+    pointer-events: none;
+    transform: translate(-50%, -50%) rotate(-6deg) scale(0.82);
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.35s var(--ease-out-expo);
+    z-index: 10000;
+    overflow: hidden;
+    will-change: transform, opacity;
+}
+
+.hover-box.is-visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-6deg) scale(1);
+}
+
+.hover-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- NAVIGATION ---------- */
+.nav {
+    width: 100%;
+    height: var(--nav-height);
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    padding: 0 28px;
+    mix-blend-mode: multiply;
+}
+
+.nav .logo {
+    color: var(--black);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.nav .nav-left {
+    color: var(--black);
+    margin-left: auto;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.2s ease;
+    cursor: none;
+}
+.nav .nav-left:hover { opacity: 1; }
+
+.nav .nav-mid {
+    color: var(--black);
+    margin-left: 40px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: letter-spacing 0.3s ease;
+}
+.nav .nav-mid:hover { letter-spacing: 0.14em; }
+
+.nav .nav-right {
+    color: var(--black);
+    margin-left: 40px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 1px;
+    cursor: none;
+    transition: opacity 0.2s ease;
+}
+.nav .nav-right:hover { opacity: 0.6; }
+
+/* ---------- SECTION B1 — HERO ---------- */
+.b1 {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 99;
+    background-color: var(--bg);
+    transition: transform 0.9s var(--ease-in-out),
+                border-radius 0.9s ease,
+                box-shadow 0.9s ease;
+    overflow: hidden;
+}
+
+.b1.moveDown {
+    transform: translateY(128%) rotate(14deg) scale(0.93);
+    border-radius: 24px;
+    box-shadow: 0 -24px 80px rgba(0, 0, 0, 0.15);
+}
+
+.b1 h1 {
+    color: var(--black);
+    font-size: clamp(72px, 12vw, 160px);
+    text-align: center;
+    font-family: var(--font-impact);
+    font-weight: 400;
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    user-select: none;
+}
+
+/* ---------- SECTION B2 — MENU ---------- */
+.b2 {
+    width: 100%;
+    height: 100vh;
+    background-color: var(--white);
+    color: var(--black);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    padding: 110px 56px 60px;
+    gap: 0;
+}
+
+.b2 .s1 {
+    display: flex;
+    flex-direction: column;
+}
+
+.b2 .s2 {
+    display: flex;
+    flex-direction: column;
+    margin-top: 0;
+    margin-left: auto;
+    align-self: flex-end;
+}
+
+.b2 h1 {
+    font-size: clamp(56px, 8vw, 110px);
+    font-family: var(--font-impact);
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    cursor: none;
+    transition: transform 0.55s var(--ease-out-expo),
+                opacity 0.3s ease;
+    width: fit-content;
+    text-transform: uppercase;
+}
+
+.b2 h1.h:hover {
+    transform: translateX(3%);
+}
+
+/* ---------- SECTION B3 — SHOWREEL ---------- */
+.b3 {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    z-index: 100;
+    background-color: var(--black);
+    overflow: hidden;
+}
+
+.b3 iframe {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    border: 0;
+}
+
+/* ---------- SECTION B4 — MANIFESTO ---------- */
+.b4 {
+    width: 150%;
+    min-height: 100vh;
+    position: absolute;
+    background-color: var(--bg);
+    z-index: 110;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    top: 200vh;
+    padding: 80px 56px 100px;
+}
+
+.b4 h3 {
+    font-size: 15px;
+    font-family: var(--font-ui);
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 40px;
+    margin-left: 590px;
+    margin-top: 90px;
+}
+
+.b4 p {
+    font-size: clamp(48px, 6.5vw, 96px);
+    font-family: var(--font-impact);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.0;
+    text-transform: uppercase;
+    max-width: 90%;
+    text-align: center;
+    padding-left: 130px;
+}
+
+.b4 p span {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 4px;
+}
+
+/* Stacked images on DETAILS hover */
+.images1 {
+    position: absolute;
+    width: 380px;
+    height: 400px;
+    top: 14%;
+    left: 33%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.images1 img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    border-radius: 12px;
+    transform: translateY(80px) rotate(-4deg);
+    object-fit: cover;
+}
+
+.im1 { height: 380px; width: 280px; top: 0 !important;   left: 0 !important;   rotate: -6deg; }
+.im2 { height: 240px; width: 380px; top: 20px !important; left: -50px !important; rotate: 3deg; }
+.im3 { height: 380px; width: 280px; top: -10px !important; left: 10px !important; rotate: -2deg; }
+.im4 { height: 240px; width: 380px; top: 30px !important; left: -40px !important; rotate: 5deg; }
+.im5 { height: 380px; width: 280px; top: 5px !important;  left: 5px !important;  rotate: -4deg; }
+
+/* ---------- SECTION B5 — PLAYGROUND HEADER ---------- */
+.b5 {
+    width: 100%;
+    height: 80vh;
+    position: absolute;
+    background-color: var(--bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    top: 300vh;
+    z-index: 120;
+    padding: 0 56px 60px;
+    overflow: hidden;
+}
+
+.b5 h3 {
+    font-size: 11px;
+    font-family: var(--font-ui);
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 16px;
+}
+
+.b5 h1.playground {
+    font-size: clamp(100px, 18vw, 240px);
+    font-family: var(--font-impact);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.85;
+    text-transform: uppercase;
+    cursor: none;
+    margin-top: 90px;
+    margin-left: 190px;
+}
+
+/* ---------- SECTION B6 — PROJECTS ---------- */
+.b6 {
+    width: 100%;
+    position: absolute;
+    top: 380vh;
+    z-index: 125;
+    background-color: var(--bg);
+    padding: 0 40px 80px;
+    padding-top: 90px;
+}
+
+.b6 .video1,
+.b6 .video2 {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 0;
+}
+
+.b6 .video2 {
+    margin-top: 24px;
+}
+
+.project-container {
+    position: relative;
+    flex: 1;
+}
+
+.project-card {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: none;
+    background-color: #1a1a1a;
+}
+
+.overlay-content {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    transition: opacity 0.6s var(--ease-out-expo);
+}
+
+.overlay-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.b6 .main-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 0.6s var(--ease-out-expo),
+                transform 0.8s var(--ease-out-expo);
+}
+
+.project-card:hover .main-video {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.project-card:hover .overlay-content {
+    opacity: 0;
+}
+
+/* Project label tag */
+.floating-tag {
+    position: fixed;
+    background: var(--blue);
+    color: var(--white);
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-family: var(--font-impact);
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%) rotate(-4deg);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    white-space: nowrap;
+}
+
+/* Project name label below card */
+.project-label {
+    font-size: 11px;
+    font-family: var(--font-ui);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-top: 12px;
+    padding-left: 2px;
+}
+
+/* ---------- SECTION B7 — SERVICES ---------- */
+.b7 {
+    width: 100%;
+    min-height: 150vh;
+    position: absolute;
+    top: 585vh;
+    z-index: 100;
+    background-color: var(--bg);
+    padding-bottom: 80px;
+}
+
+.b7 > h3 {
+    font-size: 11px;
+    font-family: var(--font-ui);
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    padding: 60px 0 0 56px;
+}
+
+.services {
+    width: 100%;
+    min-height: 120vh;
+    background-color: var(--bg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 56px 40px;
+    overflow: hidden;
+    gap: 0;
+    margin-top: 30px;
+}
+
+.services > h3 {
+    font-size: 11px;
+    font-family: var(--font-ui);
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 16px;
+    margin-top: 0;
+}
+
+/* Service row */
+.services > div[class^="se"] {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    padding: 0 0 0 0;
+    position: relative;
+    cursor: none;
+}
+
+.services h1 {
+    font-size: clamp(52px, 6.5vw, 108px);
+    font-family: var(--font-impact);
+    font-weight: 400;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin-left: 450px;
+    text-transform: uppercase;
+    padding: 12px 0;
+    transition: transform 0.5s var(--ease-out-expo),
+                color 0.4s ease;
+}
+
+/* Dim all on container hover */
+.services:hover .se1 h1,
+.services:hover .se2 h1,
+.services:hover .se3 h1,
+.services:hover .se4 h1,
+.services:hover .se5 h1,
+.services:hover .se6 h1,
+.services:hover .se7 h1 {
+    color: var(--gray-dim);
+}
+
+/* Brighten hovered row */
+.services .se1:hover h1,
+.services .se2:hover h1,
+.services .se3:hover h1,
+.services .se4:hover h1,
+.services .se5:hover h1,
+.services .se6:hover h1,
+.services .se7:hover h1 {
+    color: var(--black);
+    transform: translateX(6px);
+}
+
+/* Service video */
+.services video {
+    width: 400px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+    z-index: 10;
+}
+
+.se1 video, .se2 video, .se3 video,
+.se4 video, .se5 video, .se6 video, .se7 video {
+    opacity: 0;
+    position: absolute;
+    left: -20px;
+    pointer-events: none;
+}
+
+.se1:hover video, .se2:hover video, .se3:hover video,
+.se4:hover video, .se5:hover video, .se6:hover video,
+.se7:hover video {
+    opacity: 1;
+}
+
+/* Sub-label in service row */
+.se1 .txt, .se2 .txt, .se3 .txt,
+.se4 .txt, .se5 .txt, .se6 .txt, .se7 .txt {
+    opacity: 0;
+    margin-left: 50px;
+    transition: opacity 0.3s ease;
+}
+
+.se1:hover .txt, .se2:hover .txt, .se3:hover .txt,
+.se4:hover .txt, .se5:hover .txt, .se6:hover .txt,
+.se7:hover .txt { opacity: 1; }
+
+.se1 .txt h3, .se2 .txt h3, .se3 .txt h3,
+.se4 .txt h3, .se5 .txt h3, .se6 .txt h3,
+.se7 .txt h3 {
+    font-size: 16px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 400;
+    opacity: 0.6;
+}
+
+.services > h3.see-all {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+    margin-top: 24px;
+    cursor: none;
+    transition: opacity 0.2s ease;
+    margin-top: 150px;
+}
+.services > h3.see-all:hover { opacity: 1; }
+
+/* ---------- SECTION B8 — BRANDS + CTA + FOOTER ---------- */
+.b8 {
+    width: 100%;
+    position: absolute;
+    top: 748vh;
+    z-index: 100;
+    background-color: var(--bg);
+    padding: 0 56px;
+}
+
+/* Brand logos */
+.brands {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 0 0;
+}
+
+.brands svg {
+    height: 60px;
+    color: var(--black);
+    opacity: 0.55;
+    transition: opacity 0.25s ease;
+}
+
+.brands svg:hover { opacity: 1; }
+
+/* CTA section */
+.text {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 320px;
+    gap: 40px;
+}
+
+.text .text1 {
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 700;
+    font-family: var(--font-impact);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+}
+
+.text2 {
+    max-width: 380px;
+    padding-top: 8px;
+}
+
+.text2 h4 {
+    font-size: clamp(20px, 2.2vw, 28px);
+    margin-bottom: 28px;
+    font-family: var(--font-ui);
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* Talk floating tag */
+.text2 .talk {
+    position: fixed;
+    background: var(--blue);
+    color: var(--white);
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-family: var(--font-impact);
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%) rotate(-4deg);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.talk.hello-hover { opacity: 1; }
+
+.hello {
+    cursor: none;
+}
+
+.hello p {
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: var(--font-ui);
+    border-bottom: 1px solid currentColor;
+    display: inline-block;
+    padding-bottom: 2px;
+}
+
+/* Footer video strip */
+.vids {
+    display: flex;
+    gap: 10px;
+    margin-top: 220px;
+    overflow: hidden;
+}
+
+.vids video {
+    height: 140px;
+    flex: 1;
+    border-radius: 10px;
+    object-fit: cover;
+    transition: flex 0.5s var(--ease-out-expo);
+}
+
+.vids video:hover { flex: 2; }
+
+/* Footer links */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 80px;
+    padding-bottom: 60px;
+    gap: 40px;
+}
+
+.socials{
+    margin-top: 40px;
+}
+
+.foot1 .features,
+.foot1 .socials {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.foot1 h3,
+.foot2 h3 {
+    font-size: 16px;
+    font-weight: 50;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    cursor: none;
+    transition: opacity 0.2s ease;
+    line-height: 1.8;
+}
+
+.foot1 h3:hover,
+.foot2 h3:hover { opacity: 1; }
+
+.foot2 {
+    text-align: right;
+    max-width: 480px;
+}
+
+.foot2 .hhh {
+    margin-top: 24px;
+}
+
+.foot2 h4 {
+    font-size: 11px;
+    font-family: var(--font-ui);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    opacity: 0.4;
+    line-height: 1.8;
+}
+
+/* Big footer logo */
+.footer-section {
+    height: 160vh;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+}
+
+.foot-logo {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    padding: 0 0;
+    font-size: clamp(120px, 26vw, 28vw);
+    font-weight: 900;
+    line-height: 0.8;
+    font-family: var(--font-impact);
+    color: var(--black);
+    letter-spacing: -0.06em;
+}
+
+.foot-logo span {
+    display: inline-block;
+    transform: scaleY(1.2);
+    transition: letter-spacing 0.4s ease;
+}
+
+/* ---------- SCROLL REVEAL ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.75s var(--ease-out-expo),
+                transform 0.75s var(--ease-out-expo);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---------- RESPONSIVENESS ---------- */
+
+/* Laptop / medium desktop */
+@media (max-width: 1280px) {
+    .b4 p { font-size: clamp(40px, 5.5vw, 80px); }
+    .project-card { aspect-ratio: 4/4.5; }
+    .services video { width: 220px; height: 150px; }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    html, body { cursor: auto; }
+    .cursor { display: none; }
+    .hover-box { display: none; }
+
+    .nav { padding: 0 20px; }
+    .nav .nav-left { display: none; }
+    .nav .nav-mid { margin-left: auto; }
+    .nav .nav-right { margin-left: 24px; }
+
+    .b1 h1 { font-size: clamp(52px, 10vw, 100px); }
+
+    .b2 { padding: 80px 32px 40px; flex-direction: column; }
+    .b2 .s2 { margin-left: 0; align-self: flex-start; }
+    .b2 h1 { font-size: clamp(44px, 9vw, 80px); }
+
+    .b4 { padding: 60px 32px 80px; top: 200vh; }
+    .b4 p { font-size: clamp(36px, 6vw, 68px); max-width: 100%; }
+    .images1 { display: none; }
+
+    .b5 { padding: 0 32px 48px; }
+    .b5 h1.playground { font-size: clamp(72px, 14vw, 160px); }
+
+    .b6 { padding: 0 20px 60px; }
+    .b6 .video1, .b6 .video2 { flex-direction: column; gap: 16px; }
+    .project-card { aspect-ratio: 4/3; }
+
+    .b7 > h3 { padding-left: 32px; }
+    .services { padding: 40px 32px; }
+    .services h1 { font-size: clamp(38px, 7vw, 80px); }
+    .services video { display: none; }
+
+    .b8 { padding: 0 32px; }
+    .brands { gap: 32px 40px; }
+    .text { flex-direction: column; gap: 24px; }
+    .text2 { max-width: 100%; }
+    .vids { gap: 6px; }
+    .vids video { height: 100px; }
+    .footer { flex-direction: column; gap: 40px; }
+    .foot1 { gap: 40px; }
+    .foot2 { text-align: left; }
+    .foot-logo { font-size: clamp(80px, 18vw, 200px); letter-spacing: -0.04em; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .nav .nav-right { display: none; }
+    .b1 h1 { font-size: clamp(40px, 12vw, 72px); }
+    .b2 { padding: 70px 20px 30px; }
+    .b2 h1 { font-size: clamp(36px, 10vw, 64px); }
+    .b4 { padding: 48px 20px 60px; }
+    .b4 p { font-size: clamp(30px, 8vw, 52px); }
+    .b5 { padding: 0 20px 36px; }
+    .b5 h1.playground { font-size: clamp(56px, 16vw, 120px); }
+    .b6 { padding: 0 12px 48px; }
+    .b7 > h3 { padding-left: 20px; }
+    .services { padding: 30px 20px; }
+    .services h1 { font-size: clamp(30px, 9vw, 60px); }
+    .b8 { padding: 0 20px; }
+    .brands svg { height: 20px; }
+    .foot-logo { font-size: clamp(56px, 20vw, 120px); }
+    .vids { display: none; }
+    .text .text1 { font-size: clamp(36px, 10vw, 60px); }
+}
+
+/* Large desktop */
+@media (min-width: 1600px) {
+    .b4 p { font-size: 110px; }
+    .services h1 { font-size: 120px; }
+}
